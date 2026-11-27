@@ -1,0 +1,41 @@
+{
+  "name": "safety-cross-sqdc",
+  "description": "Safety cross and SQDC letter boards for Power BI: one box per day, coloured by status.",
+  "version": "1.0.2",
+  "private": true,
+  "license": "SEE LICENSE IN LICENSE",
+  "engines": {
+    "node": ">=22.16.0"
+  },
+  "scripts": {
+    "start": "pbiviz start",
+    "pbiviz": "pbiviz",
+    "strings": "node scripts/build-strings.mjs",
+    "check": "node scripts/check.mjs",
+    "check:security": "node scripts/cert-security.cjs",
+    "eslint": "npx eslint . --ext .js,.jsx,.ts,.tsx",
+    "typecheck": "tsc --noEmit",
+    "test": "node scripts/test-core.mjs",
+    "package": "npm run check && npm run eslint && npm run typecheck && npm test && npm audit --audit-level=moderate && node scripts/package-sdk.mjs",
+    "preview:build": "python3 scripts/make-harness.py",
+    "test:browser": "python3 scripts/test-ui.py"
+  },
+  "dependencies": {
+    "powerbi-visuals-api": "5.11.1",
+    "powerbi-visuals-utils-formattingmodel": "5.0.0"
+  },
+  "devDependencies": {
+    "@typescript-eslint/parser": "8.74.0",
+    "eslint": "10.15.0",
+    "eslint-plugin-powerbi-visuals": "1.1.1",
+    "globals": "17.13.0",
+    "jszip": "3.10.2",
+    "powerbi-visuals-tools": "7.2.1",
+    "typescript": "5.9.3"
+  },
+  "overrides": {
+    "sockjs@0.3.24": {
+      "uuid": "11.1.1"
+    }
+  }
+}

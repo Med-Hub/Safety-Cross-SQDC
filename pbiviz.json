@@ -1,0 +1,25 @@
+{
+  "visual": {
+    "name": "safetyCrossSqdc",
+    "displayName": "Safety Cross & SQDC",
+    "guid": "safetyCrossSqdcC8527B4EA0D08623C50937964D4C36E5",
+    "visualClassName": "Visual",
+    "version": "1.0.2.0",
+    "description": "Safety cross and SQDC letter boards: one box per day of the month, coloured by status. The safety cross is free. Letters, the year view and side-by-side groups need the SQDC Pro licence.",
+    "supportUrl": "https://github.com/Med-Hub/Safety-Cross-SQDC/blob/main/docs/product/SUPPORT.md",
+    "gitHubUrl": "https://github.com/Med-Hub/Safety-Cross-SQDC"
+  },
+  "apiVersion": "5.11.0",
+  "author": {
+    "name": "Veilig Starten",
+    "email": "mmohsine@veiligstarten.nl"
+  },
+  "assets": {
+    "icon": "assets/icon.png"
+  },
+  "externalJS": null,
+  "style": "src/style/visual.less",
+  "capabilities": "capabilities.json",
+  "dependencies": null,
+  "stringResources": []
+}

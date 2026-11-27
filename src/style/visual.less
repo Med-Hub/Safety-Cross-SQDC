@@ -1,0 +1,165 @@
+// Safety Cross & SQDC. Colours come from the report theme at run time (inline
+// styles and the --scx-* variables); this file only holds layout.
+.scx-root {
+    position: relative;
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    font-family: "Segoe UI", wf_segoe-ui_normal, helvetica, arial, sans-serif;
+    line-height: 1.35;
+    user-select: none;
+    -webkit-user-select: none;
+    // The visual applies the host's high-contrast colours itself.
+    forced-color-adjust: none;
+    --scx-ring: #252423;
+    --scx-back: #ffffff;
+    --scx-quiet: #605e5c;
+
+    * { box-sizing: border-box; }
+}
+
+.scx-header {
+    flex: none;
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 0 2px 4px;
+    min-width: 0;
+}
+.scx-context {
+    font-weight: 600;
+    font-size: 1.15em;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    min-width: 0;
+}
+.scx-counter {
+    display: flex;
+    align-items: baseline;
+    gap: 0.4em;
+    min-width: 0;
+    margin-inline-start: auto;
+}
+.scx-counter-number { font-size: 1.7em; font-weight: 700; line-height: 1; font-variant-numeric: tabular-nums; }
+.scx-counter-caption { color: var(--scx-quiet); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+.scx-scroll { flex: none; overflow: hidden; }
+.scx-scrolls { overflow-y: auto; }
+.scx-panels {
+    display: grid;
+    justify-content: center;
+    align-content: center;
+    min-height: 100%;
+}
+.scx-scrolls .scx-panels { align-content: start; }
+.scx-panel {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    min-width: 0;
+    overflow: hidden;
+}
+.scx-title {
+    flex: none;
+    width: 100%;
+    margin-bottom: 2px;
+    text-align: center;
+    font-weight: 600;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+// Shapes are drawings: never mirrored in right-to-left languages.
+.scx-shape { flex: none; display: grid; direction: ltr; }
+.scx-cell {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 0;
+    border: 1px solid transparent;
+    outline: none;
+}
+.scx-live { cursor: pointer; }
+.scx-num { font-weight: 600; line-height: 1; font-variant-numeric: tabular-nums; pointer-events: none; }
+// Today: a double inner ring and an underlined number, so it does not rely on colour.
+.scx-today { box-shadow: inset 0 0 0 2px var(--scx-ring), inset 0 0 0 3px var(--scx-back); }
+.scx-today .scx-num { text-decoration: underline; text-underline-offset: 2px; }
+.scx-selected { outline: 2px solid var(--scx-ring); outline-offset: 1px; z-index: 1; }
+.scx-dim { opacity: 0.35; }
+.scx-hc .scx-dim { opacity: 0.5; }
+.scx-cell:focus-visible { outline: 3px solid var(--scx-ring); outline-offset: 2px; z-index: 2; box-shadow: 0 0 0 2px var(--scx-back); }
+.scx-today:focus-visible { box-shadow: inset 0 0 0 2px var(--scx-ring), inset 0 0 0 3px var(--scx-back), 0 0 0 2px var(--scx-back); }
+
+// Status marks, drawn with CSS shapes so they need no font and no images:
+// a triangle for a warning, a cross for a problem, a dot for "other".
+.scx-mark { position: absolute; top: 8%; right: 8%; pointer-events: none; }
+.scx-mark-centre { position: relative; top: auto; right: auto; flex: none; }
+.scx-mark::before, .scx-mark::after { content: ""; position: absolute; background: currentColor; }
+.scx-mark-cross::before, .scx-mark-cross::after { left: 50%; top: 0; width: 20%; min-width: 1.5px; height: 100%; border-radius: 1px; }
+.scx-mark-cross::before { transform: translateX(-50%) rotate(45deg); }
+.scx-mark-cross::after { transform: translateX(-50%) rotate(-45deg); }
+.scx-mark-bang::before { left: 0; top: 0; width: 100%; height: 100%; clip-path: polygon(50% 6%, 100% 94%, 0 94%); }
+.scx-mark-bang::after { display: none; }
+.scx-mark-dot::before { left: 20%; top: 20%; width: 60%; height: 60%; border-radius: 50%; }
+.scx-mark-dot::after { display: none; }
+
+.scx-summary {
+    flex: none;
+    width: 100%;
+    margin-top: 2px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.8em;
+    white-space: nowrap;
+    overflow: hidden;
+    color: var(--scx-quiet);
+    font-variant-numeric: tabular-nums;
+}
+.scx-count { display: inline-flex; align-items: center; gap: 0.3em; }
+.scx-swatch {
+    position: relative;
+    flex: none;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid transparent;
+    border-radius: 2px;
+}
+
+.scx-legend {
+    flex: none;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.15em 1.1em;
+    padding: 4px 2px 0;
+}
+.scx-legend-item { display: inline-flex; align-items: center; gap: 0.4em; max-width: 100%; min-width: 0; }
+.scx-legend-label { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+.scx-notes { flex: none; padding: 3px 2px 0; font-size: 0.9em; color: var(--scx-quiet); }
+.scx-note { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+.scx-empty {
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6%;
+    padding: 8px;
+    overflow: hidden;
+}
+.scx-empty-copy { min-width: 0; max-width: 30em; }
+.scx-empty-title { font-weight: 600; font-size: 1.25em; margin-bottom: 0.3em; }
+.scx-empty-lead { margin: 0 0 0.4em; }
+.scx-empty-note { margin: 0 0 0.4em; font-weight: 600; }
+.scx-steps { margin: 0; padding-inline-start: 1.4em; }
+.scx-empty-free { margin: 0.6em 0 0; font-size: 0.9em; color: var(--scx-quiet); }
+.scx-empty-text { margin: 0; max-width: 34em; text-align: center; }
+.scx-sample { opacity: 0.9; }

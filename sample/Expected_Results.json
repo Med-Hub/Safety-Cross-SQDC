@@ -1,0 +1,84 @@
+{
+  "period": [
+    "2025-12-01",
+    "2026-11-30"
+  ],
+  "rows": {
+    "Incidents": 62,
+    "SQDC": 1044,
+    "Daily": 313
+  },
+  "november2026_allSites": {
+    "problemDays": [
+      12
+    ],
+    "warningDays": [
+      3,
+      9,
+      18,
+      26
+    ],
+    "otherDays": [
+      24
+    ],
+    "daysSinceLastLostTimeInjury_at30Nov": 18
+  },
+  "november2026_sqdc": {
+    "Safety": {
+      "Red": [
+        12
+      ],
+      "Amber": [
+        3,
+        18
+      ]
+    },
+    "Quality": {
+      "Red": [
+        5
+      ],
+      "Amber": [
+        19
+      ]
+    },
+    "Delivery": {
+      "Red": [
+        10
+      ],
+      "Amber": [
+        11,
+        25
+      ]
+    },
+    "Cost": {
+      "Red": [],
+      "Amber": [
+        17
+      ]
+    }
+  },
+  "november2026_delivery": {
+    "target": 0.95,
+    "warningMargin": 0.02,
+    "problemDays": [
+      10
+    ],
+    "warningDays": [
+      11,
+      25
+    ],
+    "restDays_sundays": [
+      1,
+      8,
+      15,
+      22,
+      29
+    ]
+  },
+  "incidentsByType": {
+    "Near miss": 43,
+    "First aid": 12,
+    "Lost time injury": 4,
+    "Property damage": 3
+  }
+}
